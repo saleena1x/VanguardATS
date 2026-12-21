@@ -1,0 +1,70 @@
+@host = https://localhost:7032
+### 1. Register an Applicant
+POST {{host}}/api/auth/register
+Content-Type: application/json
+
+{
+  "fullName": "Saleena Admin",
+  "email": "employer@vanguard.com",
+  "password": "Password123!",
+  "role": 1,
+  "companyName": "Vanguard Tech"
+}
+
+### 2. Register an Employer (role: 2)
+POST {{host}}/api/auth/register
+Content-Type: application/json
+
+{
+  "fullName": "Vanguard Employer",
+  "email": "boss@vanguard.com",
+  "password": "Password123!",
+  "role": 2,
+  "companyName": "Vanguard Tech"
+}
+
+### 3. Get Employer Token (Login)
+# @name login
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "boss@vanguard.com",
+  "password": "Password123!"
+}
+
+### 4. Create a Job (Employer Token)
+POST {{host}}/api/jobs
+Authorization: Bearer {{login.response.body.$.token}}
+Content-Type: application/json
+
+{
+  "title": "Senior .NET Backend Developer",
+  "description": "Build scalable APIs using ASP.NET Core and SQL Server.",
+  "location": "Remote",
+  "minSalary": 120000,
+  "maxSalary": 180000,
+  "jobType": 0,
+  "workMode": 1,
+  "deadlineUtc": "2027-01-31T23:59:59Z"
+}
+### 5. Get All Jobs
+GET {{host}}/api/jobs
+### 6. Get Applicant Token (Login)
+# @name applicantLogin
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "employer@vanguard.com",
+  "password": "Password123!"
+}
+### 7. Apply for Job (Applicant Token)
+POST {{host}}/api/applications
+Authorization: Bearer {{applicantLogin.response.body.$.token}}
+Content-Type: application/json
+
+{
+  "jobId": "689ff8ae-359b-4d47-836b-d8e230bf55d0",
+  "coverLetter": "I have strong experience in ASP.NET Core and SQL Server."
+}

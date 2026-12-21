@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="VanguardATS.API/VanguardATS.API.csproj" />
+  <Project Path="VanguardATS.Application/VanguardATS.Application.csproj" />
+  <Project Path="VanguardATS.Domain/VanguardATS.Domain.csproj" />
+  <Project Path="VanguardATS.Infrastructure/VanguardATS.Infrastructure.csproj" />
+</Solution>
