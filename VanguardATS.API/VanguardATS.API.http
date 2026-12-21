@@ -68,3 +68,15 @@ Content-Type: application/json
   "jobId": "689ff8ae-359b-4d47-836b-d8e230bf55d0",
   "coverLetter": "I have strong experience in ASP.NET Core and SQL Server."
 }
+### 8. Get Applications for Job (Employer Token)
+GET {{host}}/api/applications/job/689ff8ae-359b-4d47-836b-d8e230bf55d0
+Authorization: Bearer {{login.response.body.$.token}}
+
+### 9. Update Application Stage (Employer Token)
+PATCH {{host}}/api/applications/2fffa452-0a7c-4842-b97e-3e0fbe1a5f4e/stage
+Authorization: Bearer {{login.response.body.$.token}}
+Content-Type: application/json
+
+{
+  "stage": 1
+}
