@@ -1,229 +1,1197 @@
 ﻿<!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>VanguardATS — Applicant Tracking System</title>
-    <style>
-        :root {
-            --bg: #0b0b0f;
-            --card: #15151d;
-            --border: #262633;
-            --accent: #6366f1;
-            --accent-hover: #4f46e5;
-            --text: #f5f5f7;
-            --muted: #9ca3af;
-            --success: #10b981;
-            --danger: #ef4444;
-        }
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
-        body { background: var(--bg); color: var(--text); min-height: 100vh; }
-        header {
-            display: flex; justify-content: space-between; align-items: center;
-            padding: 1.2rem 5%; border-bottom: 1px solid var(--border); background: rgba(11,11,15,0.9);
-            position: sticky; top: 0; backdrop-filter: blur(10px);
-        }
-        .logo { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.5px; }
-        .logo span { color: var(--accent); }
-        .container { max-width: 1100px; margin: 0 auto; padding: 2rem 5%; }
-        .hero { text-align: center; padding: 3rem 0 2.5rem; }
-        .hero h1 { font-size: 3rem; font-weight: 900; line-height: 1.1; margin-bottom: 1rem; }
-        .hero p { color: var(--muted); font-size: 1.1rem; max-width: 600px; margin: 0 auto; }
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-top: 2rem; }
-        .card {
-            background: var(--card); border: 1px solid var(--border); border-radius: 14px;
-            padding: 1.5rem; transition: transform 0.2s, border-color 0.2s;
-        }
-        .card:hover { transform: translateY(-4px); border-color: var(--accent); }
-        .badge {
-            display: inline-block; padding: 0.25rem 0.7rem; border-radius: 99px;
-            font-size: 0.75rem; font-weight: 600; background: rgba(99,102,241,0.18); color: #a5b4fc; margin-bottom: 0.75rem;
-        }
-        input, textarea, select {
-            width: 100%; padding: 0.75rem; margin: 0.45rem 0 0.9rem; border-radius: 8px;
-            border: 1px solid var(--border); background: #0e0e14; color: var(--text); font-size: 0.95rem;
-        }
-        button {
-            background: var(--accent); color: #fff; border: none; padding: 0.7rem 1.2rem;
-            border-radius: 8px; font-weight: 600; cursor: pointer; transition: 0.2s;
-        }
-        button:hover { background: var(--accent-hover); }
-        button.outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
-        button.outline:hover { border-color: var(--accent); }
-        .hidden { display: none; }
-        .msg { margin-top: 0.75rem; font-size: 0.9rem; color: var(--success); }
-        .msg.err { color: var(--danger); }
-        .row { display: flex; gap: 0.75rem; align-items: center; }
-        .section-title { font-size: 1.4rem; margin: 2.5rem 0 1rem; display: flex; justify-content: space-between; align-items: center; }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VanguardATS — Applicant Tracking System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-main: #0D1520;
+      --bg-sidebar: #0F1926;
+      --bg-card: #131F2E;
+      --bg-card-hover: #172536;
+      --border: rgba(148, 163, 184, 0.12);
+      --border-strong: rgba(16, 185, 129, 0.35);
+      --primary: #10B981;
+      --primary-hover: #059669;
+      --mint: #6EE7B7;
+      --mint-bg: rgba(16, 185, 129, 0.14);
+      --text: #F1F5F9;
+      --text-muted: #94A3B8;
+      --danger: #F87171;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(circle at 10% 0%, rgba(16, 185, 129, 0.10), transparent 36%),
+        radial-gradient(circle at 90% 100%, rgba(16, 185, 129, 0.06), transparent 40%),
+        var(--bg-main);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    /* Fix browser autofill white background */
+    input:-webkit-autofill,
+    input:-webkit-autofill:hover,
+    input:-webkit-autofill:focus {
+      -webkit-box-shadow: 0 0 0 30px #0D1520 inset !important;
+      -webkit-text-fill-color: #F1F5F9 !important;
+      caret-color: #F1F5F9;
+    }
+
+    /* ---------- AUTH SCREEN ---------- */
+    .auth-wrapper {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 32px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), var(--mint));
+      display: grid;
+      place-items: center;
+      color: #062118;
+      font-weight: 800;
+      font-size: 18px;
+    }
+
+    .brand-text h1 { font-size: 18px; font-weight: 700; letter-spacing: -0.02em; }
+    .brand-text p { font-size: 12px; color: var(--text-muted); }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--bg-main);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 9px;
+      border-radius: 7px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #052017;
+    }
+
+    .form-group { margin-bottom: 14px; }
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      background: var(--bg-main);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13.5px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--primary);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #052017;
+    }
+    .btn-primary:hover { background: var(--mint); }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+    .btn-ghost:hover { color: var(--text); border-color: var(--text-muted); }
+
+    .btn-full { width: 100%; }
+
+    /* ---------- APP SHELL ---------- */
+    .app-shell {
+      display: none;
+      min-height: 100vh;
+    }
+    .app-shell.active { display: flex; }
+
+    /* Sidebar */
+    .sidebar {
+      width: 240px;
+      flex-shrink: 0;
+      background: var(--bg-sidebar);
+      border-right: 1px solid var(--border);
+      padding: 20px 14px;
+      display: flex;
+      flex-direction: column;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-top: 8px;
+      flex: 1;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      color: var(--text-muted);
+      font-size: 13.5px;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      border-left: 3px solid transparent;
+      transition: 0.18s;
+      user-select: none;
+    }
+
+    .nav-item:hover {
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text);
+    }
+
+    .nav-item.active {
+      background: var(--mint-bg);
+      color: var(--mint);
+      border-left-color: var(--primary);
+    }
+
+    .sidebar-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .user-chip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #065F46, #10B981);
+      color: #fff;
+      font-weight: 700;
+      font-size: 13px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .user-meta strong { display: block; font-size: 13px; word-break: break-all; }
+    .user-meta span { font-size: 11.5px; color: var(--mint); }
+
+    /* Main Area */
+    .main {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      height: 68px;
+      border-bottom: 1px solid var(--border);
+      padding: 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: rgba(13, 21, 32, 0.85);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .breadcrumb { font-size: 14px; color: var(--text-muted); }
+    .breadcrumb strong { color: var(--text); }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .search-box {
+      width: 280px;
+      max-width: 45vw;
+    }
+
+    .content {
+      padding: 24px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Stats Row */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .pipeline-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 14px;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+    }
+
+    .stat-label { font-size: 12px; color: var(--text-muted); margin-bottom: 8px; }
+    .stat-value { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; }
+    .stat-sub { font-size: 11.5px; color: var(--mint); margin-top: 6px; }
+
+    /* Two-column Workspace */
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      gap: 12px;
+    }
+
+    .panel-header h2 { font-size: 15px; font-weight: 600; }
+
+    /* Table */
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th {
+      text-align: left;
+      color: var(--text-muted);
+      font-weight: 500;
+      font-size: 11.5px;
+      padding: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    td {
+      padding: 13px 10px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.06);
+      vertical-align: middle;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    .pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      background: var(--mint-bg);
+      color: var(--mint);
+    }
+
+    /* Job Cards inside Right Panel */
+    .job-list { display: flex; flex-direction: column; gap: 12px; }
+
+    .job-item {
+      background: var(--bg-main);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      transition: border-color 0.2s;
+    }
+
+    .job-item:hover { border-color: var(--border-strong); }
+    .job-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .job-title { font-size: 14px; font-weight: 600; }
+    .job-meta { font-size: 12px; color: var(--text-muted); margin-bottom: 10px; }
+
+    .progress-bar {
+      height: 5px;
+      background: rgba(148, 163, 184, 0.14);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 68%;
+      background: linear-gradient(90deg, var(--primary), var(--mint));
+      border-radius: 999px;
+    }
+
+    .job-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 10, 18, 0.72);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      width: 100%;
+      max-width: 520px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+    }
+
+    .modal h3 { font-size: 16px; margin-bottom: 6px; }
+    .modal-sub { font-size: 12.5px; color: var(--text-muted); margin-bottom: 16px; }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: var(--bg-card);
+      border: 1px solid var(--primary);
+      color: var(--text);
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      display: none;
+      z-index: 100;
+    }
+    .toast.error { border-color: var(--danger); color: var(--danger); }
+    .toast.show { display: block; }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 1024px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .pipeline-grid { grid-template-columns: repeat(2, 1fr); }
+      .dashboard-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 720px) {
+      .sidebar { display: none; }
+      .search-box { width: 160px; }
+    }
+  </style>
 </head>
 <body>
-    <header>
-        <div class="logo">Vanguard<span>ATS</span></div>
-        <div class="row">
-            <span id="userInfo" style="color: var(--muted); font-size: 0.9rem;"></span>
-            <button id="logoutBtn" class="outline hidden" onclick="logout()">Logout</button>
-        </div>
-    </header>
 
-    <div class="container">
-        <div class="hero">
-            <h1>Hire Smarter.<br />Apply Faster.</h1>
-            <p>Modern Applicant Tracking System powered by ASP.NET Core 9.0, Clean Architecture & JWT Security.</p>
+  <!-- AUTH SCREEN -->
+  <div id="authScreen" class="auth-wrapper">
+    <div class="auth-card">
+      <div class="brand-row">
+        <div class="brand-logo">V</div>
+        <div class="brand-text">
+          <h1>VanguardATS</h1>
+          <p>Applicant Tracking System</p>
         </div>
+      </div>
 
-        <!-- Auth Section -->
-        <div id="authSection" class="grid">
-            <div class="card">
-                <h2 style="margin-bottom: 1rem;">Login</h2>
-                <input id="loginEmail" type="email" placeholder="Email" />
-                <input id="loginPassword" type="password" placeholder="Password" />
-                <button onclick="login()" style="width:100%;">Sign In</button>
-                <div id="loginMsg" class="msg"></div>
-            </div>
-            <div class="card">
-                <h2 style="margin-bottom: 1rem;">Create Account</h2>
-                <input id="regName" placeholder="Full Name" />
-                <input id="regEmail" type="email" placeholder="Email" />
-                <input id="regPassword" type="password" placeholder="Password" />
-                <select id="regRole">
-                    <option value="Applicant">Applicant</option>
-                    <option value="Employer">Employer</option>
-                </select>
-                <button onclick="register()" style="width:100%;">Register</button>
-                <div id="regMsg" class="msg"></div>
-            </div>
-        </div>
+      <div class="tabs">
+        <button class="tab-btn active" id="tabLogin" onclick="switchAuthTab('login')">Sign In</button>
+        <button class="tab-btn" id="tabRegister" onclick="switchAuthTab('register')">Create Account</button>
+      </div>
 
-        <!-- Employer Create Job -->
-        <div id="createJobSection" class="card hidden" style="margin-top: 2rem;">
-            <h2 style="margin-bottom: 1rem;">Post a New Job (Employer)</h2>
-            <input id="jobTitle" placeholder="Job Title (e.g. Senior .NET Developer)" />
-            <textarea id="jobDesc" rows="2" placeholder="Job Description"></textarea>
-            <div class="row">
-                <input id="jobLocation" placeholder="Location (e.g. Remote / Lahore)" />
-                <input id="jobSalary" placeholder="Salary Range (e.g. 150k - 250k)" />
-            </div>
-            <button onclick="createJob()">Publish Job</button>
-            <div id="jobMsg" class="msg"></div>
+      <form id="loginForm" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="loginEmail" placeholder="boss@vanguard.com" required />
         </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="loginPassword" placeholder="Password123!" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Sign In</button>
+      </form>
 
-        <!-- Jobs Listing -->
-        <div class="section-title">
-            <span>Open Positions</span>
-            <button class="outline" onclick="loadJobs()">Refresh</button>
+      <form id="registerForm" class="hidden" onsubmit="handleRegister(event)">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="regName" placeholder="Saleena Usman" required />
         </div>
-        <div id="jobsGrid" class="grid"></div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="regEmail" placeholder="you@example.com" required />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="regPassword" placeholder="Password123!" required />
+        </div>
+        <div class="form-group">
+          <label>Account Role</label>
+          <select id="regRole">
+            <option value="1">Applicant</option>
+            <option value="2">Employer</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Company Name (Optional)</label>
+          <input type="text" id="regCompany" placeholder="Vanguard Tech" />
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Create Account</button>
+      </form>
     </div>
+  </div>
 
-    <script>
-        let token = localStorage.getItem('token') || '';
-        let role = localStorage.getItem('role') || '';
+  <!-- DASHBOARD SHELL -->
+  <div id="appShell" class="app-shell">
+    <aside class="sidebar">
+      <div class="brand-row">
+        <div class="brand-logo">V</div>
+        <div class="brand-text">
+          <h1>VanguardATS</h1>
+          <p>Applicant Tracking</p>
+        </div>
+      </div>
 
-        function updateUI() {
-            const loggedIn = !!token;
-            document.getElementById('authSection').classList.toggle('hidden', loggedIn);
-            document.getElementById('logoutBtn').classList.toggle('hidden', !loggedIn);
-            document.getElementById('createJobSection').classList.toggle('hidden', !(loggedIn && role === 'Employer'));
-            document.getElementById('userInfo').innerText = loggedIn ? `Logged in as ${role}` : '';
+      <nav class="nav-list">
+        <a class="nav-item active" data-view="dashboard" onclick="switchView('dashboard', this)">📊 Dashboard</a>
+        <a class="nav-item" data-view="jobs" onclick="switchView('jobs', this)">💼 Job Openings</a>
+        <a class="nav-item" data-view="applicants" onclick="switchView('applicants', this)">👥 Applicants</a>
+        <a class="nav-item" data-view="interviews" onclick="switchView('interviews', this)">📅 Interviews</a>
+        <a class="nav-item" data-view="pipeline" onclick="switchView('pipeline', this)">🧭 Talent Pipeline</a>
+        <a class="nav-item" data-view="analytics" onclick="switchView('analytics', this)">📈 Analytics</a>
+        <a class="nav-item" data-view="settings" onclick="switchView('settings', this)">⚙️ Settings</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-chip">
+          <div class="avatar" id="userAvatar">V</div>
+          <div class="user-meta">
+            <strong id="userEmail">user@vanguard.com</strong>
+            <span id="userRoleBadge">Employer</span>
+          </div>
+        </div>
+        <button class="btn btn-ghost btn-full" onclick="logout()">Logout</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="breadcrumb">Overview / <strong>Dashboard</strong></div>
+        <div class="topbar-right">
+          <input type="text" id="searchInput" class="search-box" placeholder="Search jobs or locations..." oninput="renderJobs()" />
+          <button id="postJobTopBtn" class="btn btn-primary hidden" onclick="openPostJobModal()">+ Post a New Job</button>
+          <button class="btn btn-ghost" onclick="loadJobs()">Refresh</button>
+        </div>
+      </header>
+
+      <div class="content">
+        <!-- KPI Cards -->
+        <section class="stats-grid" id="statsGrid">
+          <div class="stat-card">
+            <div class="stat-label">Open Positions</div>
+            <div class="stat-value" id="statOpenJobs">0</div>
+            <div class="stat-sub">Live from API</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Active Session</div>
+            <div class="stat-value" id="statRole" style="font-size:20px; padding-top:4px;">—</div>
+            <div class="stat-sub">JWT Authenticated</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">API Status</div>
+            <div class="stat-value" style="color:var(--mint); font-size:20px; padding-top:4px;">● Online</div>
+            <div class="stat-sub">ASP.NET Core 9.0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Loaded Applicants</div>
+            <div class="stat-value" id="statApplicants">0</div>
+            <div class="stat-sub">Selected job pipeline</div>
+          </div>
+        </section>
+
+        <!-- Main Grid -->
+        <section class="dashboard-grid" id="dashboardGrid">
+          <!-- Left: Applicants Table -->
+          <div class="panel" id="applicantsPanel">
+            <div class="panel-header">
+              <h2 id="applicantsHeading">Recent Applicants</h2>
+              <span class="pill" id="applicantsPill">Select a job</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Applicant</th>
+                    <th>Cover Letter</th>
+                    <th>Stage</th>
+                    <th>Update</th>
+                  </tr>
+                </thead>
+                <tbody id="applicantsTableBody">
+                  <tr>
+                    <td colspan="4" style="color:var(--text-muted); text-align:center; padding:26px;">
+                      Click <strong>View Applicants</strong> on any job card to inspect candidates.
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Right: Active Openings & Pipeline -->
+          <div class="panel" id="jobsPanel">
+            <div class="panel-header">
+              <h2>Active Openings & Pipeline</h2>
+              <span class="pill" id="jobsCountPill">0 Jobs</span>
+            </div>
+            <div class="job-list" id="jobsList"></div>
+          </div>
+        </section>
+
+        <!-- INTERVIEWS VIEW -->
+        <section id="view-interviews" class="panel hidden">
+          <div class="panel-header">
+            <h2>Scheduled Interviews</h2>
+            <span class="pill" id="interviewCountPill">0 Scheduled</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Candidate</th>
+                  <th>Notes / Cover Letter</th>
+                  <th>Stage</th>
+                </tr>
+              </thead>
+              <tbody id="interviewsTableBody">
+                <tr>
+                  <td colspan="3" style="color:var(--text-muted); text-align:center; padding:24px;">
+                    Load applicants from a job card and move them to <strong>Interview</strong> to see them here.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- PIPELINE VIEW -->
+        <section id="view-pipeline" class="panel hidden">
+          <div class="panel-header">
+            <h2>Talent Pipeline</h2>
+            <span class="pill">Live Stages</span>
+          </div>
+          <div class="pipeline-grid">
+            <div class="stat-card"><div class="stat-label">Applied</div><div class="stat-value" id="pipe-Applied">0</div></div>
+            <div class="stat-card"><div class="stat-label">Screening</div><div class="stat-value" id="pipe-Screening">0</div></div>
+            <div class="stat-card"><div class="stat-label">TechnicalRound</div><div class="stat-value" id="pipe-TechnicalRound">0</div></div>
+            <div class="stat-card"><div class="stat-label">Interview</div><div class="stat-value" id="pipe-Interview">0</div></div>
+            <div class="stat-card"><div class="stat-label">Offer</div><div class="stat-value" id="pipe-Offer">0</div></div>
+            <div class="stat-card"><div class="stat-label">Rejected</div><div class="stat-value" id="pipe-Rejected">0</div></div>
+          </div>
+        </section>
+
+        <!-- ANALYTICS VIEW -->
+        <section id="view-analytics" class="panel hidden">
+          <div class="panel-header">
+            <h2>Hiring Analytics</h2>
+            <span class="pill">Live Summary</span>
+          </div>
+          <div class="stats-grid" style="grid-template-columns: repeat(3, 1fr);">
+            <div class="stat-card">
+              <div class="stat-label">Open Jobs</div>
+              <div class="stat-value" id="anaJobs">0</div>
+              <div class="stat-sub">Available positions</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Loaded Candidates</div>
+              <div class="stat-value" id="anaApps">0</div>
+              <div class="stat-sub">In active view</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Active Role</div>
+              <div class="stat-value" id="anaRole" style="font-size:20px; padding-top:4px;">—</div>
+              <div class="stat-sub">JWT verified session</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SETTINGS VIEW -->
+        <section id="view-settings" class="panel hidden">
+          <div class="panel-header">
+            <h2>Account Settings</h2>
+            <span class="pill">Active Session</span>
+          </div>
+          <div class="form-group" style="max-width:380px;">
+            <label>Signed-in Email</label>
+            <input type="text" id="setEmail" readonly />
+          </div>
+          <div class="form-group" style="max-width:380px;">
+            <label>Assigned Role</label>
+            <input type="text" id="setRole" readonly />
+          </div>
+          <button class="btn btn-ghost" onclick="logout()">Sign Out</button>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- APPLY MODAL -->
+  <div class="modal-backdrop" id="applyModal">
+    <div class="modal">
+      <h3 id="applyModalTitle">Apply for Job</h3>
+      <p class="modal-sub">Write a short cover letter highlighting your experience.</p>
+      <textarea id="coverLetterInput" rows="4" placeholder="I have experience in ASP.NET Core, C#, and SQL Server..."></textarea>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" onclick="closeModal('applyModal')">Cancel</button>
+        <button class="btn btn-primary" onclick="submitApplication()">Submit Application</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- POST JOB MODAL -->
+  <div class="modal-backdrop" id="postJobModal">
+    <div class="modal">
+      <h3>Post a New Job</h3>
+      <p class="modal-sub">Publish a new opening to VanguardATS.</p>
+      <form onsubmit="submitNewJob(event)">
+        <div class="form-group">
+          <label>Job Title</label>
+          <input type="text" id="jobTitle" placeholder="Senior .NET Backend Developer" required />
+        </div>
+        <div class="form-group">
+          <label>Location</label>
+          <input type="text" id="jobLocation" placeholder="Remote" required />
+        </div>
+        <div class="form-group">
+          <label>Description</label>
+          <textarea id="jobDescription" rows="3" placeholder="Build scalable APIs using ASP.NET Core and SQL Server." required></textarea>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" onclick="closeModal('postJobModal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Publish Job</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    let allJobs = [];
+    let currentApplicants = [];
+    let selectedJobId = null;
+
+    // Exact match with VanguardATS.Domain.Enums.ApplicationStage
+    const STAGES = ['Applied', 'Screening', 'TechnicalRound', 'Interview', 'Offer', 'Rejected'];
+
+    function normalizeStageName(stage) {
+      if (typeof stage === 'number') {
+        return STAGES[stage - 1] || 'Applied';
+      }
+      if (typeof stage === 'string' && STAGES.includes(stage)) {
+        return stage;
+      }
+      return 'Applied';
+    }
+
+    function showToast(msg, isError = false) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.className = 'toast show' + (isError ? ' error' : '');
+      setTimeout(() => t.classList.remove('show'), 3200);
+    }
+
+    function switchAuthTab(tab) {
+      const isLogin = tab === 'login';
+      document.getElementById('tabLogin').classList.toggle('active', isLogin);
+      document.getElementById('tabRegister').classList.toggle('active', !isLogin);
+      document.getElementById('loginForm').classList.toggle('hidden', !isLogin);
+      document.getElementById('registerForm').classList.toggle('hidden', isLogin);
+    }
+
+    function switchView(view, el) {
+      document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+      if (el) el.classList.add('active');
+
+      const titleMap = {
+        dashboard: 'Dashboard',
+        jobs: 'Job Openings',
+        applicants: 'Applicants',
+        interviews: 'Interviews',
+        pipeline: 'Talent Pipeline',
+        analytics: 'Analytics',
+        settings: 'Settings'
+      };
+      document.querySelector('.breadcrumb').innerHTML = `Overview / <strong>${titleMap[view] || 'Dashboard'}</strong>`;
+
+      const stats = document.getElementById('statsGrid');
+      const grid = document.getElementById('dashboardGrid');
+      const jobsPanel = document.getElementById('jobsPanel');
+      const applicantsPanel = document.getElementById('applicantsPanel');
+
+      ['view-interviews', 'view-pipeline', 'view-analytics', 'view-settings'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+
+      if (view === 'dashboard') {
+        stats.classList.remove('hidden');
+        grid.classList.remove('hidden');
+        grid.style.gridTemplateColumns = '';
+        jobsPanel.classList.remove('hidden');
+        applicantsPanel.classList.remove('hidden');
+      } else if (view === 'jobs') {
+        stats.classList.add('hidden');
+        grid.classList.remove('hidden');
+        grid.style.gridTemplateColumns = '1fr';
+        jobsPanel.classList.remove('hidden');
+        applicantsPanel.classList.add('hidden');
+      } else if (view === 'applicants') {
+        stats.classList.add('hidden');
+        grid.classList.remove('hidden');
+        grid.style.gridTemplateColumns = '1fr';
+        applicantsPanel.classList.remove('hidden');
+        jobsPanel.classList.add('hidden');
+      } else {
+        stats.classList.add('hidden');
+        grid.classList.add('hidden');
+        document.getElementById('view-' + view).classList.remove('hidden');
+
+        if (view === 'settings') {
+          const { email, role } = getAuth();
+          document.getElementById('setEmail').value = email;
+          document.getElementById('setRole').value = role;
+        } else if (view === 'analytics') {
+          document.getElementById('anaJobs').textContent = allJobs.length;
+          document.getElementById('anaApps').textContent = currentApplicants.length;
+          document.getElementById('anaRole').textContent = getAuth().role;
+        } else if (view === 'pipeline') {
+          updatePipelineCounts();
+        } else if (view === 'interviews') {
+          renderInterviews();
         }
+      }
+    }
 
-        function logout() {
-            localStorage.clear();
-            token = ''; role = '';
-            updateUI();
+    function updatePipelineCounts() {
+      const counts = { Applied: 0, Screening: 0, TechnicalRound: 0, Interview: 0, Offer: 0, Rejected: 0 };
+      currentApplicants.forEach(app => {
+        const name = normalizeStageName(app.stage);
+        if (counts[name] !== undefined) counts[name]++;
+      });
+      STAGES.forEach(s => {
+        const node = document.getElementById('pipe-' + s);
+        if (node) node.textContent = counts[s];
+      });
+    }
+
+    function renderInterviews() {
+      const body = document.getElementById('interviewsTableBody');
+      const pill = document.getElementById('interviewCountPill');
+      const scheduled = currentApplicants.filter(app => normalizeStageName(app.stage) === 'Interview');
+      pill.textContent = scheduled.length + ' Scheduled';
+      if (!scheduled.length) {
+        body.innerHTML = '<tr><td colspan="3" style="color:var(--text-muted); text-align:center; padding:24px;">No candidates in <strong>Interview</strong> stage yet.</td></tr>';
+        return;
+      }
+      body.innerHTML = scheduled.map(app => `
+        <tr>
+          <td><strong>${app.applicantName || app.applicantEmail || 'Candidate'}</strong></td>
+          <td style="color:var(--text-muted);">${app.coverLetter || '—'}</td>
+          <td><span class="pill">Interview</span></td>
+        </tr>
+      `).join('');
+    }
+
+    function parseJwtRole(token) {
+      try {
+        const payload = JSON.parse(atob(token.split('.')[1]));
+        const role =
+          payload.role ||
+          payload['http://schemas.microsoft.com/ws/2008/06/identity/claims/role'] ||
+          'Applicant';
+        if (String(role) === '2' || String(role).toLowerCase() === 'employer') return 'Employer';
+        return 'Applicant';
+      } catch {
+        return 'Applicant';
+      }
+    }
+
+    function getAuth() {
+      const token = localStorage.getItem('vanguard_token');
+      const email = localStorage.getItem('vanguard_email') || '';
+      const role = localStorage.getItem('vanguard_role') || 'Applicant';
+      return { token, email, role };
+    }
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('loginEmail').value.trim();
+      const password = document.getElementById('loginPassword').value;
+
+      try {
+        const res = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password })
+        });
+        if (!res.ok) throw new Error('Invalid email or password.');
+        const data = await res.json();
+        const role = parseJwtRole(data.token);
+        localStorage.setItem('vanguard_token', data.token);
+        localStorage.setItem('vanguard_email', email);
+        localStorage.setItem('vanguard_role', role);
+        showToast('Signed in as ' + role);
+        enterApp();
+      } catch (err) {
+        showToast(err.message || 'Login failed.', true);
+      }
+    }
+
+    async function handleRegister(e) {
+      e.preventDefault();
+      const body = {
+        fullName: document.getElementById('regName').value.trim(),
+        email: document.getElementById('regEmail').value.trim(),
+        password: document.getElementById('regPassword').value,
+        role: Number(document.getElementById('regRole').value),
+        companyName: document.getElementById('regCompany').value.trim() || 'Independent'
+      };
+
+      try {
+        const res = await fetch('/api/auth/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body)
+        });
+        if (!res.ok) {
+          const text = await res.text();
+          throw new Error(text || 'Registration failed.');
         }
+        showToast('Account created! Please sign in.');
+        document.getElementById('loginEmail').value = body.email;
+        switchAuthTab('login');
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    }
 
-        async function register() {
-            const msg = document.getElementById('regMsg');
-            const res = await fetch('/api/auth/register', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    fullName: document.getElementById('regName').value,
-                    email: document.getElementById('regEmail').value,
-                    password: document.getElementById('regPassword').value,
-                    role: document.getElementById('regRole').value
-                })
-            });
-            msg.className = res.ok ? 'msg' : 'msg err';
-            msg.innerText = res.ok ? 'Registered! Now login on the left.' : 'Registration failed.';
-        }
+    function logout() {
+      localStorage.removeItem('vanguard_token');
+      localStorage.removeItem('vanguard_email');
+      localStorage.removeItem('vanguard_role');
+      document.getElementById('appShell').classList.remove('active');
+      document.getElementById('authScreen').classList.remove('hidden');
+    }
 
-        async function login() {
-            const msg = document.getElementById('loginMsg');
-            const res = await fetch('/api/auth/login', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    email: document.getElementById('loginEmail').value,
-                    password: document.getElementById('loginPassword').value
-                })
-            });
-            if (!res.ok) {
-                msg.className = 'msg err';
-                msg.innerText = 'Invalid email or password.';
-                return;
+    function enterApp() {
+      const { token, email, role } = getAuth();
+      if (!token) return;
+      document.getElementById('authScreen').classList.add('hidden');
+      document.getElementById('appShell').classList.add('active');
+      document.getElementById('userEmail').textContent = email;
+      document.getElementById('userRoleBadge').textContent = role;
+      document.getElementById('statRole').textContent = role;
+      document.getElementById('userAvatar').textContent = (email[0] || 'V').toUpperCase();
+      document.getElementById('postJobTopBtn').classList.toggle('hidden', role !== 'Employer');
+      loadJobs();
+    }
+
+    async function loadJobs() {
+      try {
+        const res = await fetch('/api/jobs');
+        if (!res.ok) throw new Error('Failed to load jobs');
+        allJobs = await res.json();
+        document.getElementById('statOpenJobs').textContent = allJobs.length;
+        document.getElementById('jobsCountPill').textContent = allJobs.length + ' Jobs';
+        renderJobs();
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    }
+
+    function renderJobs() {
+      const query = (document.getElementById('searchInput').value || '').toLowerCase();
+      const { role } = getAuth();
+      const list = document.getElementById('jobsList');
+      const filtered = allJobs.filter(j =>
+        (j.title || '').toLowerCase().includes(query) ||
+        (j.location || '').toLowerCase().includes(query)
+      );
+
+      if (!filtered.length) {
+        list.innerHTML = '<div style="color:var(--text-muted); font-size:13px; text-align:center; padding:18px;">No positions found.</div>';
+        return;
+      }
+
+      list.innerHTML = filtered.map(job => `
+        <div class="job-item">
+          <div class="job-top">
+            <div class="job-title">${job.title || 'Untitled Role'}</div>
+            <span class="pill">${job.location || 'Remote'}</span>
+          </div>
+          <div class="job-meta">${job.description || ''}</div>
+          <div class="progress-bar"><div class="progress-fill"></div></div>
+          <div class="job-actions">
+            <span style="font-size:11.5px; color:var(--text-muted);">Active listing</span>
+            ${role === 'Employer'
+              ? `<button class="btn btn-primary" style="padding:7px 12px; font-size:12px;" onclick="viewApplicants('${job.id}', '${(job.title || '').replace(/'/g, '')}')">View Applicants</button>`
+              : `<button class="btn btn-primary" style="padding:7px 12px; font-size:12px;" onclick="openApplyModal('${job.id}', '${(job.title || '').replace(/'/g, '')}')">Apply Now</button>`
             }
-            const data = await res.json();
-            token = data.token;
-            const payload = JSON.parse(atob(token.split('.')[1]));
-            role = payload['http://schemas.microsoft.com/ws/2008/06/identity/claims/role'] || payload.role || 'User';
-            localStorage.setItem('token', token);
-            localStorage.setItem('role', role);
-            updateUI();
-            loadJobs();
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openApplyModal(jobId, title) {
+      selectedJobId = jobId;
+      document.getElementById('applyModalTitle').textContent = 'Apply: ' + title;
+      document.getElementById('coverLetterInput').value = '';
+      document.getElementById('applyModal').classList.add('open');
+    }
+
+    function openPostJobModal() {
+      document.getElementById('postJobModal').classList.add('open');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    async function submitApplication() {
+      const { token } = getAuth();
+      const coverLetter = document.getElementById('coverLetterInput').value.trim();
+      if (!coverLetter) return showToast('Please enter a short cover letter.', true);
+
+      try {
+        const res = await fetch('/api/applications', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + token
+          },
+          body: JSON.stringify({ jobId: selectedJobId, coverLetter })
+        });
+        if (!res.ok) {
+          const msg = await res.text();
+          throw new Error(msg || 'Could not apply (ensure you are signed in as Applicant).');
         }
+        closeModal('applyModal');
+        showToast('Application submitted!');
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    }
 
-        async function loadJobs() {
-            const grid = document.getElementById('jobsGrid');
-            grid.innerHTML = '<p style="color:var(--muted);">Loading jobs...</p>';
-            const res = await fetch('/api/jobs');
-            if (!res.ok) { grid.innerHTML = '<p class="msg err">Could not load jobs.</p>'; return; }
-            const jobs = await res.json();
-            if (!jobs.length) { grid.innerHTML = '<p style="color:var(--muted);">No jobs posted yet.</p>'; return; }
+    async function submitNewJob(e) {
+      e.preventDefault();
+      const { token } = getAuth();
+      const body = {
+        title: document.getElementById('jobTitle').value.trim(),
+        location: document.getElementById('jobLocation').value.trim(),
+        description: document.getElementById('jobDescription').value.trim()
+      };
 
-            grid.innerHTML = jobs.map(j => `
-                <div class="card">
-                    <span class="badge">${j.location || 'Remote'}</span>
-                    <h3 style="margin-bottom:0.5rem;">${j.title}</h3>
-                    <p style="color:var(--muted); font-size:0.9rem; margin-bottom:1rem;">${j.description || ''}</p>
-                    <button onclick="applyJob('${j.id}')" style="width:100%;">Apply Now</button>
-                </div>
-            `).join('');
-        }
-
-        async function createJob() {
-            const msg = document.getElementById('jobMsg');
-            const res = await fetch('/api/jobs', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
-                body: JSON.stringify({
-                    title: document.getElementById('jobTitle').value,
-                    description: document.getElementById('jobDesc').value,
-                    location: document.getElementById('jobLocation').value,
-                    salaryRange: document.getElementById('jobSalary').value
-                })
-            });
-            msg.className = res.ok ? 'msg' : 'msg err';
-            msg.innerText = res.ok ? 'Job published!' : 'Error creating job.';
-            if (res.ok) loadJobs();
-        }
-
-        async function applyJob(jobId) {
-            if (!token) { alert('Please login as an Applicant first.'); return; }
-            const coverLetter = prompt('Enter a short cover letter:');
-            if (!coverLetter) return;
-            const res = await fetch('/api/applications', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
-                body: JSON.stringify({ jobId, coverLetter })
-            });
-            alert(res.ok ? 'Application submitted!' : 'Could not apply (make sure you are logged in as Applicant).');
-        }
-
-        updateUI();
+      try {
+        const res = await fetch('/api/jobs', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + token
+          },
+          body: JSON.stringify(body)
+        });
+        if (!res.ok) throw new Error('Failed to post job.');
+        closeModal('postJobModal');
+        e.target.reset();
+        showToast('Job published!');
         loadJobs();
-    </script>
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    }
+
+    async function viewApplicants(jobId, title) {
+      const { token } = getAuth();
+      selectedJobId = jobId;
+      document.getElementById('applicantsHeading').textContent = 'Applicants — ' + title;
+      document.getElementById('applicantsPill').textContent = 'Loading...';
+
+      try {
+        const res = await fetch('/api/applications/job/' + jobId, {
+          headers: { 'Authorization': 'Bearer ' + token }
+        });
+        if (!res.ok) throw new Error('Could not load applicants.');
+        const apps = await res.json();
+        currentApplicants = apps;
+        document.getElementById('statApplicants').textContent = apps.length;
+        document.getElementById('applicantsPill').textContent = apps.length + ' Total';
+        updatePipelineCounts();
+        renderInterviews();
+
+        const tbody = document.getElementById('applicantsTableBody');
+        if (!apps.length) {
+          tbody.innerHTML = '<tr><td colspan="4" style="color:var(--text-muted); text-align:center; padding:24px;">No applications yet for this job.</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = apps.map(app => {
+          const stageName = normalizeStageName(app.stage);
+          return `
+            <tr>
+              <td><strong>${app.applicantName || app.applicantEmail || 'Candidate'}</strong></td>
+              <td style="color:var(--text-muted); max-width:260px;">${app.coverLetter || '—'}</td>
+              <td><span class="pill">${stageName}</span></td>
+              <td>
+                <select style="width:145px; padding:6px 8px; font-size:12px;" onchange="updateStage('${app.id}', this.value)">
+                  ${STAGES.map(s => `<option value="${s}" ${s === stageName ? 'selected' : ''}>${s}</option>`).join('')}
+                </select>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      } catch (err) {
+        document.getElementById('applicantsPill').textContent = 'Error';
+        showToast(err.message, true);
+      }
+    }
+
+    async function updateStage(appId, stageName) {
+      const { token } = getAuth();
+      try {
+        const res = await fetch(`/api/applications/${appId}/stage`, {
+          method: 'PATCH',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + token
+          },
+          body: JSON.stringify({ stage: stageName, notes: null })
+        });
+        if (!res.ok) throw new Error('Stage update failed.');
+        showToast('Stage updated to ' + stageName + '!');
+        if (selectedJobId) {
+          const currentTitle = document.getElementById('applicantsHeading').textContent.replace('Applicants — ', '');
+          await viewApplicants(selectedJobId, currentTitle);
+        }
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    }
+
+    // Auto-enter if token exists
+    enterApp();
+  </script>
 </body>
 </html>
